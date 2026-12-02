@@ -1,16 +1,9 @@
 [workspace]
-members = [
-    "crates/aoc-2021",
-    "crates/aoc-2022",
-    "crates/aoc-2023",
-    "crates/aoc-2024",
-    "crates/aoc-2025",
-    "crates/aoc-2026",
-    "libs/aoc-utils",
-]
+# Each year crate is its own standalone workspace (cargo-aoc assumes the crate
+# is the workspace root), so only the shared lib lives in this one.
+members = ["libs/aoc-utils"]
+exclude = ["crates"]
 resolver = "2"
 
 [workspace.dependencies]
-aoc-runner = "0.3.0"
-aoc-runner-derive = "0.3.0"
 itertools = "0.14.0"

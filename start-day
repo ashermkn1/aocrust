@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Usage: ./start-day -d <day> [-y <year>]
+# Year defaults to the one in the current directory (crates/aoc-YYYY/...).
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+day="" year=""
+while getopts d:y: flag; do
+  case "$flag" in
+    d) day=$OPTARG ;;
+    y) year=$OPTARG ;;
+    *) echo "usage: $0 -d <day> [-y <year>]" >&2; exit 1 ;;
+  esac
+done
+[[ -n "$day" ]] || { echo "usage: $0 -d <day> [-y <year>]" >&2; exit 1; }
+if [[ -z "$year" && "$PWD" =~ aoc-([0-9]{4}) ]]; then year="${BASH_REMATCH[1]}"; fi
+[[ -n "$year" ]] || { echo "year not given and not inside crates/aoc-YYYY" >&2; exit 1; }
+
+cd "$root/crates/aoc-$year"
+file="src/day$day.rs"
+[[ ! -e "$file" ]] || { echo "$file already exists, not overwriting" >&2; exit 1; }
+
+cargo aoc input -d "$day" -y "$year"
+
+cat > "$file" <<TEMPLATE
+#[aoc_generator(day$day)]
+fn parse_input(input: &str) -> Vec<String> {
+    input.lines().map(str::to_owned).collect()
+}
+
+#[aoc(day$day, part1)]
+fn part1(input: &[String]) -> u32 {
+    todo!()
+}
+
+#[aoc(day$day, part2)]
+fn part2(input: &[String]) -> u32 {
+    todo!()
+}
+TEMPLATE
+
+# add `mod dayN;` above aoc_lib! in lib.rs (portable; BSD sed can't do \n)
+if ! grep -q "^mod day$day;" src/lib.rs; then
+  tmp="$(mktemp)"
+  awk -v m="mod day$day;" '/^aoc_lib/ && !d { print m; d=1 } { print }' src/lib.rs > "$tmp"
+  cat "$tmp" > src/lib.rs
+  rm "$tmp"
+fi

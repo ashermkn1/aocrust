@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Usage: ./finish-day -d <day> [-y <year>]
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+day="" year=""
+while getopts d:y: flag; do
+  case "$flag" in
+    d) day=$OPTARG ;;
+    y) year=$OPTARG ;;
+    *) echo "usage: $0 -d <day> [-y <year>]" >&2; exit 1 ;;
+  esac
+done
+[[ -n "$day" ]] || { echo "usage: $0 -d <day> [-y <year>]" >&2; exit 1; }
+if [[ -z "$year" && "$PWD" =~ aoc-([0-9]{4}) ]]; then year="${BASH_REMATCH[1]}"; fi
+[[ -n "$year" ]] || { echo "year not given and not inside crates/aoc-YYYY" >&2; exit 1; }
+
+crate="$root/crates/aoc-$year"
+rustfmt --edition 2021 "$crate/src/day$day.rs"
+git -C "$root" add "$crate"
+git -C "$root" commit -m "$year day$day"

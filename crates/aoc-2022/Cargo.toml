@@ -8,11 +8,14 @@ bench = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-aoc-runner = { workspace = true }
-aoc-runner-derive = { workspace = true }
+aoc-runner = "0.3.0"
+aoc-runner-derive = "0.3.0"
 regex = "1.7.0"
-itertools = { workspace = true }
+itertools = "0.14.0"
 lazy_static = "1.4.0"
 rayon = "1.6.1"
 num-rational = "0.4.1"
 fxhash = "0.2.1"
+
+[workspace]
+exclude = ["target"]

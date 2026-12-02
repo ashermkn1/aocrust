@@ -7,10 +7,10 @@ edition = "2024"
 [dependencies.aoc-utils]
 path = "../../libs/aoc-utils"
 [dependencies]
-aoc-runner = { workspace = true }
-aoc-runner-derive = { workspace = true }
+aoc-runner = "0.3.0"
+aoc-runner-derive = "0.3.0"
 gcd = "2.3.0"
-itertools = { workspace = true }
+itertools = "0.14.0"
 regex = "1.10.2"
 rayon = "1.8.0"
 lazy_static = "1.4.0"
@@ -18,3 +18,6 @@ dyn-clone = "1.0.16"
 num = "0.4.1"
 fxhash = "0.2.1"
 z3 = "0.19.6"
+
+[workspace]
+exclude = ["target"]
