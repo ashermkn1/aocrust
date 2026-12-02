@@ -5,6 +5,7 @@ members = [
     "crates/aoc-2023",
     "crates/aoc-2024",
     "crates/aoc-2025",
+    "crates/aoc-2026",
     "libs/aoc-utils",
 ]
 resolver = "2"
