@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/aoc-2021",
+    "crates/aoc-2022",
+    "crates/aoc-2023",
+    "crates/aoc-2024",
+    "crates/aoc-2025",
+    "libs/aoc-utils",
+]
+resolver = "2"
+
+[workspace.dependencies]
+aoc-runner = "0.3.0"
+aoc-runner-derive = "0.3.0"
+itertools = "0.14.0"
