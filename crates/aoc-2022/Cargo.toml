@@ -1,0 +1,18 @@
+[package]
+name = "aoc-2022"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+bench = false
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+aoc-runner = { workspace = true }
+aoc-runner-derive = { workspace = true }
+regex = "1.7.0"
+itertools = { workspace = true }
+lazy_static = "1.4.0"
+rayon = "1.6.1"
+num-rational = "0.4.1"
+fxhash = "0.2.1"
