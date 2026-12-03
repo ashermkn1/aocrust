@@ -1,29 +1,40 @@
-use std::cmp::min;
 use aoc_utils::grid::Grid;
-use aoc_utils::point::Point;
+use itertools::Itertools;
 
 #[aoc_generator(day3)]
-fn parse_input(input: &str) -> Grid<u8> {
-    Grid::parse(input)
+fn parse_input(input: &str) -> (u32, u32) {
+    let grid = Grid::parse(input);
+    let is_tree = |p| grid.get(p).is_some_and(|&c| c == b'#');
+    let trees = grid.points().filter(|&p| grid[p] == b'#').collect_vec();
+
+    let mut part1 = 0;
+    let mut part2 = 0;
+    for (i, &p1) in trees.iter().enumerate() {
+        for &p2 in &trees[i + 1..] {
+            // break symmetry
+            if p1.x < p2.x {
+                // vector to other corners
+                let orthogonal = (p2 - p1).clockwise();
+                if is_tree(p1 + orthogonal) && is_tree(p2 + orthogonal) {
+                    // part 1 needs grid-aligned square
+                    if p1.y == p2.y {
+                        part1 += 1;
+                    }
+                    part2 += 1;
+                }
+            }
+        }
+    }
+
+    (part1, part2)
 }
 
 #[aoc(day3, part1)]
-fn part1(input: &Grid<u8>) -> usize {
-    let (height, width) = (input.height, input.width);
-    input.points().map(|p| {
-        let edge_dist = min(height - (p.y as usize), width - (p.x as usize));
-        let mut squares = 0;
-        for size in 1..edge_dist {
-            let corners = [p, p + Point::from_usize(size, 0), p + Point::from_usize(0, size), p + Point::from_usize(size, size)];
-            if corners.iter().all(|&corner| input.get(corner).is_some_and(|&c| c == b'#')) {
-                squares += 1;
-            }
-        }
-        squares
-    }).sum()
+fn part1(input: &(u32, u32)) -> u32 {
+    input.0
 }
 
 #[aoc(day3, part2)]
-fn part2(input: &Grid<u8>) -> u32 {
-    todo!()
+fn part2(input: &(u32, u32)) -> u32 {
+    input.1
 }
